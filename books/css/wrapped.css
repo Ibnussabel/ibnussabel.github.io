@@ -1,0 +1,143 @@
+/* =================================
+   VISTA MOSAIC / BOOK WRAPPED
+   ================================= */
+
+body.mosaic {
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            #34345c 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 90%,
+            #493052 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #171b30,
+            #25243d 55%,
+            #171b30
+        );
+
+    color: #f5f0e9;
+    min-height: 100vh;
+}
+
+/* CAPÇALERA */
+
+body.mosaic h1 {
+    color: #f5f0e9;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+/* GRAELLA */
+
+body.mosaic main {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(135px, 1fr));
+
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* CADA PORTADA */
+
+body.mosaic article {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.4rem;
+    margin: 0;
+
+    transform: translateY(0);
+    opacity: 1;
+
+    animation: none;
+    transition: transform 0.3s ease;
+
+    background: transparent;
+}
+
+/* AMAGAR INFORMACIÓ */
+
+body.mosaic article p {
+    display: none;
+}
+
+/* PORTADES */
+
+body.mosaic img.cover {
+    display: block;
+    width: 100%;
+    height: 205px;
+
+    object-fit: contain;
+    border-radius: 5px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.35),
+        0 0 1px rgba(255,255,255,0.2);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* EFECTE EN PASSAR EL RATOLÍ */
+
+body.mosaic article:hover {
+    transform: translateY(-6px);
+    z-index: 2;
+}
+
+body.mosaic article:hover img.cover {
+    transform: scale(1.07);
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,0.5),
+        0 0 12px rgba(190,170,255,0.2);
+}
+
+/* TAULETS */
+
+@media (max-width: 768px) {
+    body.mosaic main {
+        grid-template-columns:
+            repeat(auto-fill, minmax(115px, 1fr));
+        gap: 1.2rem;
+    }
+
+    body.mosaic img.cover {
+        height: 175px;
+    }
+}
+
+/* MÒBILS */
+
+@media (max-width: 425px) {
+    body.mosaic {
+        padding: 0.8rem;
+    }
+
+    body.mosaic main {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+        gap: 1rem 0.6rem;
+    }
+
+    body.mosaic article {
+        padding: 0.2rem;
+    }
+
+    body.mosaic img.cover {
+        height: 145px;
+    }
+}
