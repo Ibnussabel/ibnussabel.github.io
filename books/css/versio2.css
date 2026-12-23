@@ -52,8 +52,8 @@ main {
     grid-template-columns:
         repeat(auto-fill, minmax(125px, 1fr));
     column-gap: 1.3rem;
-    row-gap: 2.8rem;
-    align-items: end;
+    row-gap: 1rem;
+    align-items: start;
 }
 
 /* CADA LLIBRE */
@@ -64,7 +64,7 @@ article {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 0.5rem 0.35rem 1.1rem;
+    padding: 0.3rem 0.35rem 0.4rem;
     transform: translateY(12px);
     opacity: 0;
     animation: appear 0.5s ease forwards;
@@ -74,6 +74,15 @@ article {
 article:hover {
     transform: translateY(-7px);
     z-index: 2;
+}
+
+article p:first-of-type {
+    min-height: 3.6em;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin: 0.35rem 0 0.2rem;
+    line-height: 1.2;
 }
 
 /* PORTADES */
@@ -224,7 +233,7 @@ input[value=Filtrar]:hover {
         grid-template-columns:
             repeat(auto-fill, minmax(115px, 1fr));
         column-gap: 0.8rem;
-        row-gap: 2rem;
+        row-gap: 1rem;
     }
 
     img.cover {
@@ -246,7 +255,7 @@ input[value=Filtrar]:hover {
     main {
         grid-template-columns:
             repeat(3, minmax(0, 1fr));
-        gap: 1.8rem 0.7rem;
+        gap: 1rem 0.7rem;
     }
 
     article {
