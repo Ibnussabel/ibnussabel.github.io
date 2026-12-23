@@ -89,7 +89,6 @@ body.mosaic article:hover img.cover {
         0 0 12px rgba(190,170,255,0.2);
 }
 
-
 /* =================================
    INFORMACIÓ EN HOVER
    ================================= */
@@ -184,4 +183,227 @@ body.mosaic article .flag {
 body.mosaic article .year {
     color: #c5bfd0;
     font-size: 0.75rem;
+}
+
+
+/* =================================
+   FILTRES - WRAPPED
+   ================================= */
+
+body.mosaic form {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 2.5rem;
+    padding: 1.2rem 1.5rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    backdrop-filter: blur(12px);
+
+    max-height: none;
+    overflow: visible;
+}
+
+/* GRUP DE FILTRES */
+
+body.mosaic fieldset {
+    border: 0;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ETIQUETES */
+
+body.mosaic fieldset label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    padding: 0;
+
+    color: #c5bfd8;
+    font-size: 0.8rem;
+    letter-spacing: 0.06rem;
+    text-transform: uppercase;
+}
+
+/* SELECTORS I CAMP DE TEXT */
+
+body.mosaic select,
+body.mosaic #comparison {
+    min-width: 145px;
+    height: 39px;
+
+    padding: 0.5rem 0.7rem;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    color: #f5f0e9;
+    background-color: rgba(15,17,35,0.85);
+
+    border: 1px solid rgba(190,170,255,0.25);
+    border-radius: 6px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* FOCUS */
+
+body.mosaic select:focus,
+body.mosaic #comparison:focus {
+    border-color: #a995ed;
+
+    background-color: rgba(30,27,55,0.95);
+
+    box-shadow:
+        0 0 0 3px rgba(169,149,237,0.15);
+}
+
+/* OPCIONS DEL SELECTOR */
+
+body.mosaic select option {
+    color: #f5f0e9;
+    background: #25243d;
+}
+
+/* CONTENIDOR COMPARACIÓ */
+
+body.mosaic #fieldComparison {
+    display: flex;
+}
+
+body.mosaic #comparison {
+    width: 160px;
+}
+
+/* BOTONS */
+
+body.mosaic input[type="button"] {
+    height: 39px;
+
+    padding: 0.5rem 1.1rem;
+    margin: 0 0.2rem;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* BOTÓ FILTRA */
+
+body.mosaic input[value="Filtra"] {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #8170c9,
+        #a17bdb
+    );
+
+    box-shadow:
+        0 3px 10px rgba(129,112,201,0.25);
+}
+
+body.mosaic input[value="Filtra"]:hover {
+    background: linear-gradient(
+        135deg,
+        #9987df,
+        #b18ce9
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 15px rgba(129,112,201,0.4);
+}
+
+/* BOTÓ ESBORRA */
+
+body.mosaic input[value="Esborra"] {
+    color: #d0cbdc;
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.15);
+}
+
+body.mosaic input[value="Esborra"]:hover {
+    color: white;
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+}
+
+/* TAULETS */
+
+@media (max-width: 768px) {
+    body.mosaic form {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    body.mosaic fieldset {
+        gap: 0.8rem;
+    }
+}
+
+/* MÒBILS */
+
+@media (max-width: 425px) {
+    body.mosaic form {
+        padding: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    body.mosaic fieldset {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+    }
+
+    body.mosaic fieldset label {
+        min-width: 0;
+    }
+
+    body.mosaic select,
+    body.mosaic #comparison {
+        min-width: 0;
+        width: 100%;
+    }
+
+    body.mosaic fieldset label:last-child {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding-top: 0.3rem;
+    }
 }
