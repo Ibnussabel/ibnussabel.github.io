@@ -36,14 +36,12 @@ body.mosaic h1 {
 
 body.mosaic main {
     width: 100%;
-    max-width: 1500px;
+    max-width: 1400px;
     margin: 0 auto;
 
     display: grid;
     grid-template-columns:
         repeat(auto-fill, minmax(135px, 1fr));
-
-    gap: 1.5rem;
     align-items: center;
 }
 
@@ -53,17 +51,8 @@ body.mosaic article {
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 0.4rem;
     margin: 0;
-
-    transform: translateY(0);
-    opacity: 1;
-
-    animation: none;
-    transition: transform 0.3s ease;
-
-    background: transparent;
 }
 
 /* AMAGAR INFORMACIÓ */
@@ -106,38 +95,99 @@ body.mosaic article:hover img.cover {
         0 0 12px rgba(190,170,255,0.2);
 }
 
-/* TAULETS */
 
-@media (max-width: 768px) {
-    body.mosaic main {
-        grid-template-columns:
-            repeat(auto-fill, minmax(115px, 1fr));
-        gap: 1.2rem;
-    }
+/* =================================
+   INFORMACIÓ EN HOVER
+   ================================= */
 
-    body.mosaic img.cover {
-        height: 175px;
-    }
+/* Contenidor de cada llibre */
+
+body.mosaic article {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
 }
 
-/* MÒBILS */
+/* Enllaç de la portada */
 
-@media (max-width: 425px) {
-    body.mosaic {
-        padding: 0.8rem;
-    }
+body.mosaic article a {
+    display: block;
+    width: 100%;
+}
 
-    body.mosaic main {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
-        gap: 1rem 0.6rem;
-    }
+/* Fitxa d'informació */
 
-    body.mosaic article {
-        padding: 0.2rem;
-    }
+body.mosaic article p {
+    display: block;
+    position: absolute;
 
-    body.mosaic img.cover {
-        height: 145px;
-    }
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+
+    margin: 0;
+    padding: 0.7rem 0.4rem;
+
+    background: rgba(20, 22, 42, 0.88);
+    color: #fff;
+
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.4;
+
+    border-radius: 4px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+
+    z-index: 3;
+}
+
+/* Mostrar informació */
+
+body.mosaic article:hover p,
+body.mosaic article:focus-within p {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Puntuació */
+
+body.mosaic article .rating {
+    color: #f3c969;
+    font-size: 1.1rem;
+}
+
+/* Títol */
+
+body.mosaic article .title {
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* Autor */
+
+body.mosaic article .author {
+    color: #d0cbdc;
+    font-size: 0.8rem;
+}
+
+/* Bandera i any */
+
+body.mosaic article .flag {
+    height: 0.8rem;
+    width: auto;
+    vertical-align: middle;
+}
+
+body.mosaic article .year {
+    color: #c5bfd0;
+    font-size: 0.75rem;
 }
